@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Švéda AutoDíly - Studentská firma</title>
+    <style>
+        :root {
+            --primary: #FFCC00; /* Švédská žlutá */
+            --secondary: #004C99; /* Švédská modrá */
+            --dark: #1A1A1A;
+            --light: #F4F4F6;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--dark);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .logo-text {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo-text .blue { color: var(--secondary); }
+        .logo-text .yellow { color: var(--primary); }
+
+        header p {
+            font-size: 15px;
+            opacity: 0.8;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 35px;
+        }
+
+        @media (max-width: 850px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        h2 {
+            font-size: 22px;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 8px;
+            margin-bottom: 25px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid #E1E1E5;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .product-desc {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quantity-control label {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .quantity-control input {
+            width: 55px;
+            padding: 5px;
+            text-align: center;
+            border: 1px solid #CCC;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .sidebar {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .summary-box {
+            background: #F8F9FA;
+            border: 1px dashed var(--secondary);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .summary-row.total {
+            font-size: 19px;
+            color: var(--secondary);
+            border-top: 1px solid #DDD;
+            padding-top: 10px;
+            margin-top: 10px;
+            font-weight: 800;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #CCC;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-submit:hover {
+            background: #003366;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+            background-color: var(--dark);
+            color: #888;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <svg width="65" height="65" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="42" fill="#004C99" stroke="#FFCC00" stroke-width="3"/>
+                <path d="M42 8V92M8 46H92" stroke="#FFCC00" stroke-width="8"/>
+                <path d="M22 62C27 54 38 48 58 48L76 53L82 64C83 66 80 70 76 70H24C21 70 20 66 22 62Z" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="2"/>
+                <path d="M55 36L65 36M65 36L60 31M65 36L60 41" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="logo-text"><span class="blue">Švéda</span> <span class="yellow">AutoDíly</span></div>
+        </div>
+        <p>Studentský e-shop — Kvalitní autodíly z Kostka školy Vsetín</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Dostupné náhradní díly</h2>
+            <div class="products-grid" id="products-container">
+                <p>Načítám aktuální nabídku z databáze...</p>
+            </div>
+        </section>
+
+        <aside class="sidebar">
+            <h2>Nákupní košík</h2>
+            
+            <div class="summary-box">
+                <div class="summary-row">
+                    <span>Celkem kusů:</span>
+                    <span id="total-count">0 ks</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Cena celkem:</span>
+                    <span id="total-price">0 Kč</span>
+                </div>
+            </div>
+
+            <form id="order-form" onsubmit="sendOrder(event)">
+                <div class="form-group">
+                    <label for="name">Jméno a příjmení *</label>
+                    <input type="text" id="name" required placeholder="Jan Novák">
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail *</label>
+                    <input type="email" id="email" required placeholder="jan.novak@seznam.cz">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefonní číslo *</label>
+                    <input type="tel" id="phone" required placeholder="+420 123 456 789">
+                </div>
+
+                <button type="submit" class="btn-submit">Odeslat objednávku</button>
+            </form>
+        </aside>
+    </main>
+
+    <footer>
+        &copy; 2026 Švéda AutoDíly. Všechna práva vyhrazena. Studentský projekt.
+    </footer>
+
+    <script>
+        let productsData = [];
+
+        // Načtení dat z externího CSV souboru
+        async function loadProducts() {
+            try {
+                const response = await fetch('produkty.csv?v=' + new Date().getTime());
+                if (!response.ok) throw new Error('CSV soubor nebyl nalezen.');
+                
+                const dataText = await response.text();
+                const lines = dataText.split('\n').filter(line => line.trim() !== '');
+                
+                const container = document.getElementById('products-container');
+                container.innerHTML = ''; 
+
+                // Zpracování řádků (vynecháme hlavičku i = 0)
+                for (let i = 1; i < lines.length; i++) {
+                    const columns = lines[i].split(';');
+                    if (columns.length < 4) continue;
+
+                    const product = {
+                        id: columns[0].trim(),
+                        name: columns[1].trim(),
+                        price: parseInt(columns[2].trim()),
+                        desc: columns[3].trim(),
+                        quantity: 0
+                    };
+
+                    productsData.push(product);
+                    renderProductCard(product);
+                }
+            } catch (error) {
+                console.error(error);
+                document.getElementById('products-container').innerHTML = 
+                    '<p style="color:red; font-weight:bold;">Chyba: Nepodařilo se načíst produkty ze souboru produkty.csv.</p>';
+            }
+        }
+
+        // Vykreslení karty zboží
+        function renderProductCard(product) {
+            const container = document.getElementById('products-container');
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <div>
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-desc">${product.desc}</div>
+                </div>
+                <div class="product-bottom">
+                    <div class="product-price">${product.price.toLocaleString('cs-CZ')} Kč</div>
+                    <div class="quantity-control">
+                        <label for="qty-${product.id}">Ks:</label>
+                        <input type="number" id="qty-${product.id}" min="0" value="0" onchange="updateQuantity('${product.id}', this.value)">
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        }
+
+        // Aktualizace kusů v poli
+        function updateQuantity(id, val) {
+            const product = productsData.find(p => p.id === id);
+            if (product) {
+                let qty = parseInt(val);
+                if (isNaN(qty) || qty < 0) qty = 0;
+                product.quantity = qty;
+            }
+            calculateTotals();
+        }
+
+        // Sčítání ceny a kusů
+        function calculateTotals() {
+            let totalCount = 0;
+            let totalPrice = 0;
+
+            productsData.forEach(p => {
+                totalCount += p.quantity;
+                totalPrice += (p.quantity * p.price);
+            });
+
+            document.getElementById('total-count').innerText = totalCount + ' ks';
+            document.getElementById('total-price').innerText = totalPrice.toLocaleString('cs-CZ') + ' Kč';
+        }
+
+        // Odeslání e-mailu přes mailto rozhraní
+        function sendOrder(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+
+            const ordered = productsData.filter(p => p.quantity > 0);
+
+            if (ordered.length === 0) {
+                alert('Košík je prázdný! Zadejte počet kusů u produktů, které chcete koupit.');
+                return;
+            }
+
+            let bodyText = `OBJEDNÁVKA PRODUKTŮ - ŠVÉDA AUTODÍLY\n`;
+            bodyText += `==========================================\n\n`;
+            bodyText += `KONTAKTNÍ ÚDAJE ZÁKAZNÍKA:\n`;
+            bodyText += `Jméno a příjmení: ${name}\n`;
+            bodyText += `E-mail: ${email}\n`;
+            bodyText += `Telefon: ${phone}\n\n`;
+            bodyText += `SEZNAM OBJEDNANÉHO ZBOŽÍ:\n`;
+            bodyText += `------------------------------------------\n`;
+            
+            let totalCena = 0;
+            ordered.forEach(p => {
+                const castka = p.quantity * p.price;
+                bodyText += `- ${p.name} | ${p.quantity} ks | ${castka.toLocaleString('cs-CZ')} Kč\n`;
+                totalCena += castka;
+            });
+
+            bodyText += `------------------------------------------\n`;
+            bodyText += `CELKOVÁ CENA OBJEDNÁVKY: ${totalCena.toLocaleString('cs-CZ')} Kč\n`;
+            bodyText += `==========================================\n`;
+
+            const mailtoTarget = "app@kostka-skola.cz";
+            const subjectText = `Objednávka web-app26: ${name}`;
+            
+            window.location.href = `mailto:${mailtoTarget}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+        }
+
+        window.onload = loadProducts;
+    </script>
+</body>
+</html>
